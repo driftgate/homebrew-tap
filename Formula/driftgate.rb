@@ -8,8 +8,8 @@ class Driftgate < Formula
   depends_on "node"
 
   def install
-    system "npm", "install", "-g", cached_download, "--prefix", prefix
-    bin.install_symlink Dir["#{prefix}/bin/driftgate"].first => "driftgate"
+    system "npm", "install", "-g", cached_download, "--prefix", libexec
+    bin.install_symlink libexec/"bin/driftgate" => "driftgate"
   end
 
   test do
